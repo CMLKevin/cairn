@@ -1,0 +1,5 @@
+-- Migration 0001 — initial schema (applied automatically via initSchema()).
+-- The canonical schema lives in ../schema.sql; migrations are kept as historical record
+-- and are applied additively. schema.sql is idempotent (IF NOT EXISTS), so fresh installs
+-- and upgrades share the same bootstrap path.
+-- See sqlite.ts:initSchema()
