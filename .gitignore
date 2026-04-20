@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+.env
+.env.local
+.DS_Store
+coverage/
+.bun/
+*.tsbuildinfo
+# Local test databases
+test-*.db
+test-*.db-shm
+test-*.db-wal
+.cairn-local/

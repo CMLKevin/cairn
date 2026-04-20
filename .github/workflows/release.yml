@@ -1,0 +1,40 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: bun-linux-x64
+            artifact: cairn-linux-x64
+          - os: macos-14
+            target: bun-darwin-arm64
+            artifact: cairn-darwin-arm64
+          - os: macos-13
+            target: bun-darwin-x64
+            artifact: cairn-darwin-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - name: compile
+        run: bun build ./src/cli/main.ts --compile --target=${{ matrix.target }} --outfile dist/${{ matrix.artifact }}
+      - name: attest (sigstore keyless)
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-path: dist/${{ matrix.artifact }}
+      - name: upload
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.artifact }}

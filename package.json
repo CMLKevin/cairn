@@ -1,0 +1,56 @@
+{
+  "name": "cairn",
+  "version": "0.1.0",
+  "description": "Operational memory for people whose working memory can't hold it. Local-first, agent-native.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "cairn": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "bun build ./src/cli/main.ts --compile --outfile dist/cairn",
+    "build:js": "bun build ./src/cli/main.ts --target=node --outfile dist/cli.js && bun build ./src/index.ts --target=node --outfile dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "dev": "bun run src/cli/main.ts",
+    "serve": "bun run src/cli/main.ts serve",
+    "validate-skills": "bun run scripts/validate-skill.ts",
+    "generate-mcp-docs": "bun run scripts/generate-mcp-docs.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@clack/prompts": "^0.7.0",
+    "picocolors": "^1.0.1",
+    "citty": "^0.1.6",
+    "zod": "^3.23.8",
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/bun": "latest",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "skills",
+    "compat",
+    "README.md",
+    "MANIFESTO.md",
+    "LICENSE"
+  ]
+}
